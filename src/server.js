@@ -3,11 +3,16 @@ import dotenv from 'dotenv'; // Importa dotenv para manejar variables de entorno
 import cors from 'cors'; // Importa el paquete CORS para manejar las solicitudes desde el frontend
 import './config/db.js'; // Importa la configuración de la base de datos (esto ejecutará el código que conecta a PostgreSQL)
 import authRoutes from './routes/authRoutes.js';
+import cookieParser from 'cookie-parser';
 dotenv.config(); // Carga las variables de tu archivo .env
 
 const app = express();
-app.use(cors()); 
+app.use(cors({
+  origin: 'http://localhost:5173', // La URL exacta de tu frontend en Vite cuuando lo hagamos en producción, cambiará a la URL de tu hosting
+  credentials: true // Permite el intercambio de cookies
+}));
 app.use(express.json()); 
+app.use(cookieParser());
 
 // --- Middlewares  ---
 

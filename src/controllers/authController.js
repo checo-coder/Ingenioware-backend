@@ -54,21 +54,20 @@ export const login = async (req, res) => {
 
         // 3. Credenciales correctas: Generamos el Token (JWT)
         const token = jwt.sign(
-            { id: usuario.id, email: usuario.email, rol: usuario.rol }, // Payload (datos del token)
+            { id: usuario.ID_usuario, email: usuario.correo, rol: usuario.status }, // Payload (datos del token)
             process.env.JWT_SECRET, // Firma con tu llave secreta
             { expiresIn: '2h' } // Tiempo de expiración por seguridad
         );
 
-        // 4. Respondemos con el token y datos básicos
-        res.status(200).json({
-            mensaje: 'Inicio de sesión exitoso',
-            token,
-            usuario: {
-                id: usuario.id,
-                email: usuario.email,
-                rol: usuario.rol
-            }
-        });
+        res.cookie('token', token, {
+    httpOnly: true, // Prohíbe el acceso desde JavaScript (Protección XSS)
+    secure: process.env.NODE_ENV === 'production', // true en producción (HTTPS)
+    sameSite: 'strict', // Protege contra ataques CSRF
+    maxAge: 2 * 60 * 60 * 1000 // 2 horas en milisegundos
+  });
+
+  // mensaje de éxito
+  res.json({ mensaje: "Login exitoso. Sesión iniciada." });
 
     } catch (error) {
         console.error(error);
