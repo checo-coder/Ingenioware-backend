@@ -1,26 +1,32 @@
-// middleware/authMiddleware.js
 import jwt from 'jsonwebtoken';
-import dotenv from 'dotenv';
 
-dotenv.config();
-const SECRET_KEY = process.env.JWT_SECRET;
+export const verificarSesion = (req, res, next) => {
+  // 1. Buscamos el token en las Cookies (Perfecto para la versión Web)
+  let token = req.cookies ? req.cookies.authToken : null;
 
+  // 2. Si no hay cookie, buscamos en los Headers (Perfecto para tu App Móvil)
+  // El formato que envía el celular es: "Bearer eyJhbGciOiJIUz..."
+  if (!token && req.headers.authorization && req.headers.authorization.startsWith('Bearer ')) {
+      token = req.headers.authorization.split(' ')[1]; // Cortamos la palabra "Bearer " para quedarnos solo con el código
+  }
 
-
-export const verificarToken = (req, res, next) => {
-  // El frontend debe enviar el token en los headers como "Bearer <token>"
-  const token = req.cookies.token;
-
+  // 3. Si después de buscar en ambos lados no hay nada, bloqueamos el acceso
   if (!token) {
-    return res.status(403).json({ mensaje: "Se requiere un token de autenticación" });
+    return res.status(401).json({ message: 'No autorizado. Por favor, inicia sesión.' });
   }
 
   try {
-    // Si el token es válido, extraemos los datos del usuario
-    const decoded = jwt.verify(token, SECRET_KEY);
-    req.usuario = decoded; 
-    next(); // Permite que la petición continúe hacia el controlador de certificados
+    // 4. Verificamos que el token sea auténtico y no haya expirado
+    const decodificado = jwt.verify(token, process.env.JWT_SECRET); 
+    
+    // 5. Le inyectamos el ID del usuario a la petición (req).
+    req.usuarioId = decodificado.id; 
+    
+    // 6. Todo en orden. Dejamos pasar la petición al controlador.
+    next(); 
+
   } catch (error) {
-    return res.status(401).json({ mensaje: "Token inválido o expirado" });
+    console.error('Error al verificar el token:', error.message);
+    return res.status(401).json({ message: 'Sesión inválida o expirada.' });
   }
 };

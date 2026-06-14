@@ -4,11 +4,16 @@ import cors from 'cors'; // Importa el paquete CORS para manejar las solicitudes
 import './config/db.js'; // Importa la configuración de la base de datos (esto ejecutará el código que conecta a PostgreSQL)
 import authRoutes from './routes/authRoutes.js';
 import cookieParser from 'cookie-parser';
+import calendarioRoutes from './routes/calendarioRoutes.js';
+import ninoRoutes from './routes/ninoRoutes.js';
+import momentoRoutes from './routes/momentoRoutes.js';
+import tiendaRoutes from './routes/tiendaRoutes.js';
+import padreRoutes from './routes/padreRoutes.js';
 dotenv.config(); // Carga las variables de tu archivo .env
 
 const app = express();
 app.use(cors({
-  origin: 'http://localhost:5173', // La URL exacta de tu frontend en Vite cuuando lo hagamos en producción, cambiará a la URL de tu hosting
+  origin: 'http://localhost:3000', // La URL exacta de tu frontend en Vite cuuando lo hagamos en producción, cambiará a la URL de tu hosting
   credentials: true // Permite el intercambio de cookies
 }));
 app.use(express.json()); 
@@ -23,6 +28,18 @@ app.use(cookieParser());
 // Ruta de prueba para verificar que todo funciona
 
 app.use('/api/auth', authRoutes);
+
+app.use('/api/calendario', calendarioRoutes);
+
+app.use('/api/ninos', ninoRoutes);
+
+app.use('/api/momentos', momentoRoutes);
+
+app.use('/api/tienda', tiendaRoutes);
+
+app.use('/api/padres', padreRoutes);
+
+
 
 
 app.get('/api/health', (req, res) => {
