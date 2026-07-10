@@ -74,7 +74,7 @@ export const obtenerNinoPorId = async (id) => {
   const sql = `
     SELECT id, padre_id, nombre, apodo, avatar_emoji, color_favorito, monedas 
     FROM ninos 
-    WHERE id = ? AND activo = 1
+    WHERE id = ? AND estado = 1
   `;
   const [rows] = await query(sql, [id]);
   return rows.length > 0 ? rows[0] : null;
@@ -148,14 +148,26 @@ export const obtenerMedallasNino = async (ninoId) => {
     SELECT 
       m.id, 
       m.fecha_ganada, 
-      v.nombre AS valor_nombre, 
-      v.descripcion, 
-      v.color_hex
+      c.nombre AS valor_nombre, 
+      c.descripcion, 
+      c.imagen_url
     FROM medallas m
-    JOIN valores v ON m.valor_id = v.id
+    JOIN catalogo_medallas c ON m.medalla_id = c.id
     WHERE m.nino_id = ?
     ORDER BY m.fecha_ganada DESC
   `;
   const [rows] = await query(sql, [ninoId]);
   return rows;
+};
+
+// Actualizar el perfil del niño (avatar y color favorito)
+export const actualizarPerfilNino = async (id, avatar_emoji, color_favorito) => {
+  const sql = `
+    UPDATE ninos 
+    SET avatar_emoji = ?, color_favorito = ? 
+    WHERE id = ?
+  `;
+  
+  const result = await query(sql, [avatar_emoji, color_favorito, id]);
+  return result;
 };

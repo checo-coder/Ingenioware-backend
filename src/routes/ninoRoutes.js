@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { getNinosPorPadre, registrarNino, cambiarPin, actualizarMonedas, loginNino, getNino, getMensajes, marcarLeido, toggleEquipar, getInventario, getMedallas } from '../controllers/ninoController.js';
+import { getNinosPorPadre, registrarNino, cambiarPin, actualizarMonedas, loginNino, getNino, getMensajes, marcarLeido, toggleEquipar, getInventario, getMedallas, actualizarPerfil } from '../controllers/ninoController.js';
 
 import { guardarDiario, getHistorialDiario } from '../controllers/diarioController.js';
 
@@ -34,4 +34,6 @@ router.post('/:id/diario', guardarDiario);
 
 
 router.get('/:id/historial-diario', getHistorialDiario);
+
+router.put('/:id/perfil', actualizarPerfil);
 export default router;

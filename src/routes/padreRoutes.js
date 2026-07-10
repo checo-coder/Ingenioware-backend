@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { getAlertasPadre, marcarLeida } from '../controllers/diarioController.js';
 
-import { getNinosPorPadre } from '../controllers/padreController.js';
+import { getNinosPorPadre, getProgresoNino } from '../controllers/padreController.js';
 
 const router = Router();
 
@@ -12,6 +12,8 @@ router.get('/:id/alertas', getAlertasPadre);
 router.put('/alertas/:id/leida', marcarLeida);
 
 router.get('/:id/ninos', getNinosPorPadre);
+
+router.get('/hijos/:ninoId/progreso', getProgresoNino);
 
 
 

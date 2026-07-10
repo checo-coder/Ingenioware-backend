@@ -1,4 +1,4 @@
-import { obtenerNinosPorPadre, crearNino, actualizarPinNino, modificarMonedasNino, verificarCredencialesNino ,obtenerNinoPorId, obtenerMensajesNino, marcarMensajeComoLeido, obtenerInventarioNino, actualizarEstadoEquipado, obtenerMedallasNino } from '../models/ninoModel.js';
+import { obtenerNinosPorPadre, crearNino, actualizarPinNino, modificarMonedasNino, verificarCredencialesNino ,obtenerNinoPorId, obtenerMensajesNino, marcarMensajeComoLeido, obtenerInventarioNino, actualizarEstadoEquipado, obtenerMedallasNino, actualizarPerfilNino } from '../models/ninoModel.js';
 
 export const getNinosPorPadre = async (req, res) => {
   try {
@@ -256,5 +256,34 @@ export const getMedallas = async (req, res) => {
   } catch (error) {
     console.error("Error al obtener medallas:", error);
     res.status(500).json({ success: false, message: 'Error al cargar los logros' });
+  }
+};
+
+export const actualizarPerfil = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { avatar_emoji, color_favorito } = req.body;
+
+    // Validación básica de seguridad
+    if (!avatar_emoji || !color_favorito) {
+      return res.status(400).json({ 
+        success: false, 
+        message: 'El emoji y el color son obligatorios.' 
+      });
+    }
+
+
+    await actualizarPerfilNino(id, avatar_emoji, color_favorito);
+
+    // Respondemos al celular (Frontend)
+    res.json({ 
+      success: true, 
+      message: '¡Perfil actualizado con éxito!',
+      nino: { avatar_emoji, color_favorito } 
+    });
+
+  } catch (error) {
+    console.error("Error al actualizar el perfil en el controlador:", error);
+    res.status(500).json({ success: false, message: 'Error interno en el servidor' });
   }
 };

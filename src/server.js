@@ -9,6 +9,7 @@ import ninoRoutes from './routes/ninoRoutes.js';
 import momentoRoutes from './routes/momentoRoutes.js';
 import tiendaRoutes from './routes/tiendaRoutes.js';
 import padreRoutes from './routes/padreRoutes.js';
+import rutaRoutes from './routes/rutaRoutes.js';
 dotenv.config(); // Carga las variables de tu archivo .env
 
 const app = express();
@@ -39,6 +40,8 @@ app.use('/api/tienda', tiendaRoutes);
 
 app.use('/api/padres', padreRoutes);
 
+app.use('/api/rutas', rutaRoutes);
+
 
 
 
@@ -48,6 +51,10 @@ app.get('/api/health', (req, res) => {
         mensaje: 'El servidor está en funcionamiento y listo para el WMS.' 
     });
     console.log('Ruta /api/health accedida - Servidor funcionando correctamente');
+});
+
+app.get('/', (req, res) => {
+    res.send('¡El servidor de la API está vivo y conectado al túnel! 🚀');
 });
 
 // --- Arranque del Servidor ---
